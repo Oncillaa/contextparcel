@@ -1,0 +1,4 @@
+# One explicit path per line
+README.md
+src/main.py
+settings.ini
