@@ -1,5 +1,7 @@
 ![Oncilla Midnight • contextparcel](docs/header.svg)
 
+**[Interactive sample report](https://oncillaa.github.io/contextparcel/index.html)** · **[Download release v0.1.0](https://github.com/Oncillaa/contextparcel/releases/tag/v0.1.0)** · [CI tests](https://github.com/Oncillaa/contextparcel/actions/workflows/test.yml)
+
 # ContextParcel
 ### Select precisely. Review locally. Share deliberately.
 [Русский](README.ru.md) · Python 3.10+ · Linux/macOS/WSL · MIT · no runtime dependencies

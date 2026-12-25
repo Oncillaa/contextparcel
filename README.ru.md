@@ -1,5 +1,7 @@
 ![Oncilla Midnight • contextparcel](docs/header.svg)
 
+**[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/contextparcel/index.html)** · **[Скачать релиз v0.1.0](https://github.com/Oncillaa/contextparcel/releases/tag/v0.1.0)** · [Автоматические тесты](https://github.com/Oncillaa/contextparcel/actions/workflows/test.yml)
+
 # ContextParcel
 [English](README.md) · Python 3.10+ · Linux/macOS/WSL · MIT
 
