@@ -1,3 +1,5 @@
+![Oncilla Midnight • contextparcel](docs/header.svg)
+
 # ContextParcel
 ### Select precisely. Review locally. Share deliberately.
 [Русский](README.ru.md) · Python 3.10+ · Linux/macOS/WSL · MIT · no runtime dependencies
@@ -8,14 +10,24 @@ Prepare a small context file for a coding assistant without asking an AI tool to
 |---|---|---|
 | `src/main.py`, `README.md`, `settings.ini` | Path checks → type checks → redaction → byte budget | `context.md`, `manifest.json` |
 
+## Visual review
+
+![ContextParcel rendering a real local selection manifest](docs/screenshot.png)
+
+[Mobile screenshot](docs/screenshot-mobile.png) · [Download the standalone HTML demo](docs/demo-report.html)
+
+The interactive Included/Skipped filters and summary counters come directly from the generated manifest. The screenshot uses only invented example files and two deliberately skipped selections. The HTML never opens the source files or embeds the collected Markdown; it exposes only manifest metadata, without raw contents or credentials. **Always review the original outputs before sharing.**
+
 ## Quick start
 Run from the checkout using Python on Linux, macOS or **WSL** on Windows. The source does not need installation.
 
 ```sh
-python3 -m contextparcel --root examples/demo --allowlist allowlist.txt --out parcel-demo
+python3 -m contextparcel --root examples/demo --allowlist allowlist.txt --out parcel-demo --html
 ```
 
-Open `parcel-demo/context.md`. Three files are included, and the synthetic credential-like assignment in `settings.ini` is replaced by a marker. Review the corresponding manifest. No data leaves your machine.
+Open `parcel-demo/context.md`. Three files are included, and the synthetic credential-like assignment in `settings.ini` is replaced by a marker. Review the corresponding manifest and open `parcel-demo/report.html` in a browser to inspect file status and masking counts without network access. The optional `--html` flag does not change `context.md`, `manifest.json`, or exit codes. The displayed paths and counts are manifest metadata; review before sharing that report too. No data leaves your machine.
+
+To reproduce the screenshot, add `--file docs.pdf --file secrets.txt` and choose a different, new output directory. Both names are synthetic skipped selections, so the command exits with code 1 and still writes the report.
 
 ## Your own project
 ```sh

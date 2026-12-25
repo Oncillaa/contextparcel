@@ -207,6 +207,29 @@ class ParcelTests(unittest.TestCase):
         self.assertEqual(self.cli(args), 2)
         self.assertEqual((dest / "context.md").read_bytes(), before)
 
+    def test_html_report_is_opt_in_and_metadata_only(self):
+        raw = "UNIQUE_RAW_TEXT_SHOULD_STAY_OUT_OF_HTML\n" + "api_" + "key = DUMMY_DEMO_MARKER\n"
+        self.put("settings.ini", raw)
+        self.put("secret.txt", "SENSITIVE_DEMO_MARKER")
+        args = ["--root", str(self.root), "--file", "settings.ini", "--file", "secret.txt"]
+        plain = self.parent / "plain"
+        visual = self.parent / "visual"
+        self.assertEqual(self.cli(args + ["--out", str(plain)]), 1)
+        self.assertFalse((plain / "report.html").exists())
+        self.assertEqual(self.cli(args + ["--out", str(visual), "--html"]), 1)
+        html = (visual / "report.html").read_text()
+        for marker in ("UNIQUE_RAW_TEXT_SHOULD_STAY_OUT_OF_HTML", "DUMMY_DEMO_MARKER", "SENSITIVE_DEMO_MARKER", "secret.txt", str(self.root)):
+            self.assertNotIn(marker, html)
+        self.assertIn("settings.ini", html)
+        self.assertIn("Path withheld", html)
+        self.assertIn("1 masked line(s)", html)
+        self.assertIn("default-src 'none'", html)
+        self.assertNotIn("<script", html)
+        for name in ("context.md", "manifest.json"):
+            self.assertEqual((plain / name).read_bytes(), (visual / name).read_bytes())
+        self.assertEqual(self.cli(args + ["--out", str(visual), "--html"]), 2)
+        self.assertEqual((visual / "report.html").read_text(), html)
+
     def test_partial_and_invalid_exit(self):
         dest = self.parent / "partial"
         args = ["--root", str(self.root), "--file", "absent.md", "--out", str(dest)]
