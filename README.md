@@ -1,4 +1,4 @@
-![Oncilla Midnight • contextparcel](docs/header.svg)
+![ContextParcel — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
 
 **[Interactive sample report](https://oncillaa.github.io/contextparcel/index.html)** · **[Download release v0.1.0](https://github.com/Oncillaa/contextparcel/releases/tag/v0.1.0)** · [CI tests](https://github.com/Oncillaa/contextparcel/actions/workflows/test.yml)
 
